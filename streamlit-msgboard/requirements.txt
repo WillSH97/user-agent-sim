@@ -1,4 +1,5 @@
 streamlit
 psycopg2-binary
+streamlit-file-browser
 #celery
 #redis[celery]
