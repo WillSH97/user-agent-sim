@@ -1,5 +1,6 @@
 streamlit
 psycopg2-binary
 streamlit-file-browser
+googlesearch-python
 #celery
 #redis[celery]

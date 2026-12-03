@@ -1,6 +1,7 @@
 from datetime import datetime
 import streamlit as st
 from streamlit_file_browser import st_file_browser
+from googlesearch import search
 
 #support funcs if reqd
 @st.dialog("File browser", width = "large")
@@ -29,6 +30,14 @@ def file_browser(): #maybe jank this up and work out how to pass session no as a
     with st.expander("File browser"):
         if st.button("open file explorer"):
             open_browser()
+
+def google_search_tool(query):
+    with st.expander("Google search tool"):
+        if st.button("search"):
+            results = search(query, num_results=5)
+            for result in results:
+                st.write(result.title)
+                st.write(result.description)
     
 TOOLS_DICT = {
     "time": {
@@ -39,5 +48,9 @@ TOOLS_DICT = {
         "description": "Gives agent access to folders on system",
         "tool": file_browser
     },
+    "google_search": {
+        "description": "Allows agent to search the web for information.",
+        "tool": google_search_tool
+    }
 }
 
