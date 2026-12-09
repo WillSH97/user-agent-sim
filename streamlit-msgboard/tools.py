@@ -1,7 +1,9 @@
 from datetime import datetime
 import streamlit as st
 from streamlit_file_browser import st_file_browser
-from googlesearch import search
+from ddgs import DDGS
+
+search_session = DDGS()
 
 #support funcs if reqd
 @st.dialog("File browser", width = "large")
@@ -31,13 +33,16 @@ def file_browser(): #maybe jank this up and work out how to pass session no as a
         if st.button("open file explorer"):
             open_browser()
 
-def google_search_tool(query):
+def search_tool():
     with st.expander("Google search tool"):
+        query = st.text_input("enter your google search here")
+        engine = st.selectbox("search engine", ['bing', 'brave', 'duckduckgo', 'google', 'grokipedia', 'mojeek', 'startpage', 'yandex', 'yahoo', 'wikipedia'])
         if st.button("search"):
-            results = search(query, num_results=5)
+            with st.spinner("running query..."):
+                results = search_session.text(query, max_results=5, backend=engine)
             for result in results:
-                st.write(result.title)
-                st.write(result.description)
+                st.write(f'### {result["title"]}')
+                st.write(search_session.extract(result["href"], fmt = "text_plain")["content"])
     
 TOOLS_DICT = {
     "time": {
@@ -48,9 +53,9 @@ TOOLS_DICT = {
         "description": "Gives agent access to folders on system",
         "tool": file_browser
     },
-    "google_search": {
+    "duckduckgo_search": {
         "description": "Allows agent to search the web for information.",
-        "tool": google_search_tool
+        "tool": search_tool
     }
 }
 
